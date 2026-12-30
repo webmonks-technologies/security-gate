@@ -1,0 +1,17 @@
+{
+  "description": "Stops a commit or push that contains secrets",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "s=\"${CLAUDE_PLUGIN_ROOT}/skills/security-gate/scripts/scan.py\"; if python3 -c '' >/dev/null 2>&1; then python3 \"$s\" --hook; else python \"$s\" --hook; fi",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

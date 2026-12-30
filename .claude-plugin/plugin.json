@@ -1,0 +1,10 @@
+{
+  "name": "security-gate",
+  "version": "1.0.0",
+  "description": "Security check for any codebase: scan, confirm, fix, test. Stops commits that contain secrets.",
+  "author": { "name": "damku999", "url": "https://github.com/damku999" },
+  "homepage": "https://github.com/damku999/security-gate",
+  "repository": "https://github.com/damku999/security-gate",
+  "license": "MIT",
+  "keywords": ["security", "owasp", "secrets", "code-review", "sast"]
+}
