@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Security scan for any codebase. Python 3.9+, no packages needed.
+"""Security scan for any codebase. Python 3.10+, no packages needed.
 
   scan.py [folder]    scan the folder, audit its dependencies, run Semgrep if installed
   scan.py --hook      Claude Code hook: stop a commit or push that contains a secret

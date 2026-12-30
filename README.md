@@ -17,7 +17,7 @@ In Claude Code:
 /plugin install security-gate@security-gate
 ```
 
-Needs Python 3.9 or newer. No packages, no account, no API key.
+Needs Python 3.10 or newer. No packages, no account, no API key.
 
 ## Use
 
