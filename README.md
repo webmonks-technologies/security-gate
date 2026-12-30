@@ -4,7 +4,7 @@
 
 Works with Claude Code, Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot, ChatGPT and more.
 
-[![test](https://github.com/damku999/security-gate/actions/workflows/test.yml/badge.svg)](https://github.com/damku999/security-gate/actions/workflows/test.yml)
+[![test](https://github.com/webmonks-technologies/security-gate/actions/workflows/test.yml/badge.svg)](https://github.com/webmonks-technologies/security-gate/actions/workflows/test.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Most security tools give you a long list and leave. Security Gate gives your AI tool a full working method:
@@ -17,25 +17,25 @@ Most security tools give you a long list and leave. Security Gate gives your AI 
 Type this one line in Claude Code (version 2.1.339 or newer):
 
 ```
-/plugin install damku999/security-gate
+/plugin install webmonks-technologies/security-gate
 ```
 
 On an older version, enter these **one at a time**:
 
 ```
-/plugin marketplace add damku999/security-gate
+/plugin marketplace add webmonks-technologies/security-gate
 /plugin install security-gate@security-gate
 /reload-plugins
 ```
 
-If the **Add marketplace** box is open, type only `damku999/security-gate` in it and press Enter.
+If the **Add marketplace** box is open, type only `webmonks-technologies/security-gate` in it and press Enter.
 
 ### Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode and others
 
 Needs Node.js. Run in a terminal:
 
 ```bash
-npx skills add damku999/security-gate -g
+npx skills add webmonks-technologies/security-gate -g
 ```
 
 It finds the AI tools on your computer and asks which ones to use. To choose yourself, add for example `-a antigravity -a codex -a cursor`.
@@ -45,7 +45,7 @@ By hand: copy the folder `skills/security-gate` into your project's `.agents/ski
 
 ### ChatGPT and claude.ai
 
-Download [`security-gate.zip`](https://github.com/damku999/security-gate/releases/latest/download/security-gate.zip) and upload it as a skill,
+Download [`security-gate.zip`](https://github.com/webmonks-technologies/security-gate/releases/latest/download/security-gate.zip) and upload it as a skill,
 without unpacking it. Whether you can upload skills depends on your plan. Attach your code to the chat: a website cannot see your computer.
 
 ### What works where
@@ -116,10 +116,18 @@ False alarm? Add `security-gate: ignore` to that line.
 
 ## Credits
 
-Written from scratch. The approach was informed by the [OWASP Top 10](https://owasp.org/Top10/),
+Created by [Darshan Baraiya](https://github.com/damku999) at [WebMonks Technologies](https://webmonks.in). Written from scratch. The approach was informed by the [OWASP Top 10](https://owasp.org/Top10/),
 [claude-code-owasp](https://github.com/agamm/claude-code-owasp) and [Trail of Bits skills](https://github.com/trailofbits/skills).
 Both skill sets go deeper in their areas and work well next to this one.
 
 ## Licence
 
 [MIT](LICENSE)
+
+## About WebMonks Technologies
+
+<a href="https://webmonks.in"><img src="docs/webmonks-technologies.png" alt="WebMonks Technologies" height="48"></a>
+
+[WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a security review or a project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
+
+Our other open source packages: [github.com/webmonks-technologies](https://github.com/webmonks-technologies).

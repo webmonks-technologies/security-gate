@@ -1,10 +1,10 @@
 {
   "name": "security-gate",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Security check for any codebase: scan, confirm, fix, test. Stops commits that contain secrets.",
-  "author": { "name": "damku999", "url": "https://github.com/damku999" },
-  "homepage": "https://github.com/damku999/security-gate",
-  "repository": "https://github.com/damku999/security-gate",
+  "author": { "name": "Darshan Baraiya", "url": "https://github.com/damku999" },
+  "homepage": "https://github.com/webmonks-technologies/security-gate",
+  "repository": "https://github.com/webmonks-technologies/security-gate",
   "license": "MIT",
   "keywords": ["security", "owasp", "secrets", "code-review", "sast"]
 }

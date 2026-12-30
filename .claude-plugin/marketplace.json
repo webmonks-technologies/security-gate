@@ -1,7 +1,7 @@
 {
   "name": "security-gate",
   "description": "Security check for any codebase",
-  "owner": { "name": "damku999", "url": "https://github.com/damku999" },
+  "owner": { "name": "WebMonks Technologies", "url": "https://webmonks.in" },
   "plugins": [
     { "name": "security-gate", "source": "./", "description": "Scan, confirm, fix and test security problems in any language. Stops commits that contain secrets." }
   ]
