@@ -1,37 +1,86 @@
 # Security Gate
 
-**One Claude Code plugin that checks any project for security problems, fixes them, and stops secrets before they are committed.**
+**One skill that makes your AI coding tool check any project for security problems, fix them, and stop secrets before they are committed.**
+
+Works with Claude Code, Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot, ChatGPT and more.
 
 [![test](https://github.com/damku999/security-gate/actions/workflows/test.yml/badge.svg)](https://github.com/damku999/security-gate/actions/workflows/test.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Most security tools give you a long list and leave. Security Gate gives Claude a full working method:
+Most security tools give you a long list and leave. Security Gate gives your AI tool a full working method:
 **scan → read the code → confirm → fix → test → report**, including a clear list of what was *not* checked.
 
 ## Install
 
-In Claude Code:
+### Claude Code
+
+Type this one line in Claude Code (version 2.1.339 or newer):
+
+```
+/plugin install damku999/security-gate
+```
+
+On an older version, enter these **one at a time**:
 
 ```
 /plugin marketplace add damku999/security-gate
 /plugin install security-gate@security-gate
+/reload-plugins
 ```
 
-Needs Python 3.10 or newer. No packages, no account, no API key.
+If the **Add marketplace** box is open, type only `damku999/security-gate` in it and press Enter.
+
+### Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode and others
+
+Needs Node.js. Run in a terminal:
+
+```bash
+npx skills add damku999/security-gate -g
+```
+
+It finds the AI tools on your computer and asks which ones to use. To choose yourself, add for example `-a antigravity -a codex -a cursor`.
+See [all supported tools](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+By hand: copy the folder `skills/security-gate` into your project's `.agents/skills/` folder.
+
+### ChatGPT and claude.ai
+
+Download [`security-gate.zip`](https://github.com/damku999/security-gate/releases/latest/download/security-gate.zip) and upload it as a skill,
+without unpacking it. Whether you can upload skills depends on your plan. Attach your code to the chat: a website cannot see your computer.
+
+### What works where
+
+| | Claude Code plugin | Other AI tools | ChatGPT, claude.ai |
+|---|---|---|---|
+| Review method, checklists, scanner | Yes | Yes | Yes, on the files you attach |
+| Package audit | Yes | Yes | Usually not: needs internet and your tools |
+| Commit guard | Built in | Git guard, see below | No |
+
+**Git guard for every tool, and for you.** Run once in each project:
+
+```bash
+python path/to/security-gate/scripts/scan.py --install-git-hook path/to/project
+```
+
+**Make it a rule.** Add this line to the instructions file of your tool (`CLAUDE.md`, `AGENTS.md` or `GEMINI.md`):
+
+> Before finishing, committing or deploying a change, use the security-gate skill and fix what it confirms.
+
+The scanner needs Python 3.10 or newer. No packages, no account, no API key.
 
 ## Use
 
-Ask Claude in your own words:
+Ask in your own words:
 
 > Check this project for security problems and fix them.
 
-Or type `/security-gate:security-gate`.
+In Claude Code you can also type `/security-gate:security-gate`.
 
 ## What you get
 
 | Part | What it does |
 |---|---|
-| **Commit guard** | Runs before Claude commits or pushes with Git or commits with SVN. Stops the command if a file holds a key, password or `.env`. |
+| **Commit guard** | In Claude Code: runs before Claude commits or pushes with Git or commits with SVN. Stops the command if a file holds a key, password or `.env`. |
 | **Scanner** | Finds secrets, injection, XSS, unsafe deserialization, turned-off certificate checks, weak password hashes, open cloud rules and CI injection. |
 | **Package audit** | Runs the audit tool for your lock file: Composer, npm, pnpm, pip, Bundler, Cargo, Go. Uses `osv-scanner` for others. |
 | **Deep analysis** | Runs [Semgrep](https://semgrep.dev) if installed, with metrics switched off. |
@@ -41,7 +90,7 @@ Or type `/security-gate:security-gate`.
 **Languages in the scanner:** PHP, JavaScript, TypeScript, Python, Java, Kotlin, C#, Go, Ruby, Rust, Swift, Dart, C, C++,
 Terraform, Kubernetes and GitHub Actions. Secrets are found in most text files.
 
-## Use it without Claude
+## Use it without AI
 
 ```bash
 python skills/security-gate/scripts/scan.py path/to/project            # add --json or --offline
@@ -59,7 +108,8 @@ to their own services. Semgrep downloads its rules. Use `--offline` to skip both
 
 - The built-in scanner matches single lines. It gives some false alarms and misses problems spread over several lines. That is why the
   review steps exist, and why Semgrep is worth installing.
-- The commit guard only sees commands that Claude runs. It does not cover commits you make yourself, or secrets already in old commits.
+- The Claude Code guard only sees commands that Claude runs. The Git guard covers all commits in a project, but `git commit --no-verify` skips it.
+  Neither finds secrets in old commits.
 - A clean result is not proof that a project is secure, and it does not replace a penetration test.
 
 False alarm? Add `security-gate: ignore` to that line.

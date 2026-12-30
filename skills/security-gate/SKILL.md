@@ -44,6 +44,8 @@ Report a finding only when you can name the input, the path it takes and what an
 - Do not weaken or skip a check to get a pass. Do not add `security-gate: ignore` without the user's agreement.
 - Ask before changing passwords, live servers or data, and before testing a site the user does not own.
 
+To stop secrets in later commits, offer the user the Git guard: `scan.py --install-git-hook <project folder>`.
+
 Never print a secret in chat, logs, commits or reports. Give the file and line.
 
 ## 5. Check the live site, if there is one and the user owns it

@@ -3,6 +3,7 @@
 
   scan.py [folder]    scan the folder, audit its dependencies, run Semgrep if installed
   scan.py --hook      Claude Code hook: stop a commit or push that contains a secret
+  scan.py --install-git-hook [folder]   stop every Git commit with a secret, whoever makes it
 
 Exit code: 0 nothing urgent, 1 urgent findings, 2 could not run (or, as a hook, blocked).
 Add "security-gate: ignore" to a line to skip it. Secrets are never printed.
@@ -253,6 +254,10 @@ def hook():
         files = changed_files(data["tool_input"]["command"], data.get("cwd") or ".")
     except (ValueError, KeyError, TypeError):
         return 0
+    return report_secrets(files)
+
+
+def report_secrets(files):
     found = []
     for path in files or []:
         if path.is_file():
@@ -268,10 +273,32 @@ def hook():
     return 2
 
 
+def install_git_hook(root):
+    path = run(["git", "rev-parse", "--git-path", "hooks/pre-commit"], root, 15)
+    if not path or path.returncode:
+        print(f"Not a Git project: {root}", file=sys.stderr)
+        return 2
+    target = root / path.stdout.strip()
+    if target.exists():
+        print(f"{target} already exists. Add this line to it:", file=sys.stderr)
+    quote = lambda p: "'" + str(p).replace("\\", "/").replace("'", "'\\''") + "'"
+    line = f"{quote(sys.executable)} {quote(Path(__file__).resolve())} --staged || exit 1"
+    if target.exists():
+        print(line, file=sys.stderr)
+        return 2
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(f"#!/bin/sh\n{line}\n".encode())
+    target.chmod(0o755)
+    print(f"Installed {target}")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description="Security scan for any codebase")
     parser.add_argument("folder", nargs="?", default=".")
     parser.add_argument("--hook", action="store_true", help="run as a Claude Code hook")
+    parser.add_argument("--staged", action="store_true", help="check only the files in the next Git commit for secrets")
+    parser.add_argument("--install-git-hook", action="store_true", help="run --staged before every commit in this project")
     parser.add_argument("--offline", action="store_true", help="skip package audits and Semgrep")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
@@ -283,6 +310,10 @@ def main():
     if not root.is_dir():
         print(f"Not a folder: {root}", file=sys.stderr)
         return 2
+    if args.install_git_hook:
+        return install_git_hook(root)
+    if args.staged:
+        return report_secrets(changed_files("git commit", str(root)))
     count, found, notes = full_scan(root, args.offline)
     found.sort(key=lambda f: (f[0], f[1], str(f[2]), f[3]))
     urgent = sum(f[0] == U for f in found)

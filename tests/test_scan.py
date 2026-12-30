@@ -116,6 +116,19 @@ class ScanTest(unittest.TestCase):
         run("svn", "add", "-q", "work/conf.ini")
         self.assertEqual(self.hook("svn commit -m x", self.dir / "work").returncode, 2)
 
+    def test_git_hook_stops_any_commit_with_secrets(self):
+        self.git("init", "-q")
+        self.assertEqual(scan(self.dir, "--install-git-hook").returncode, 0)
+        self.assertEqual(scan(self.dir, "--install-git-hook").returncode, 2)   # never overwrites
+        self.write("ok.ini", "a = 1")
+        self.git("add", ".")
+        self.git("commit", "-qm", "fine")
+        self.write("conf.ini", PW)
+        self.git("add", ".")
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            self.git("commit", "-qm", "secret")
+        self.assertIn(b"conf.ini:1", caught.exception.stderr)
+
     def test_hook_ignores_broken_input(self):
         self.assertEqual(scan(None, "--hook", stdin="not json").returncode, 0)
 
