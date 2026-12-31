@@ -1,5 +1,7 @@
 # Security Gate
 
+<img src="docs/security-gate-banner.png" alt="Security Gate covers five areas: scan for leaked secrets, injection, XSS, unsafe deserialization and weak password hashes; audit packages; review permission checks; block secrets at commit; check the live site for exposed files, headers and cookies" width="100%">
+
 **One skill that makes your AI coding tool check any project for security problems, fix them, and stop secrets before they are committed.**
 
 Works with Claude Code, Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot, ChatGPT and more.
